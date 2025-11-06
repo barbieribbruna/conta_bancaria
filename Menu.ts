@@ -1,14 +1,24 @@
 import readlinesync = require("readline-sync") // importação da biblioteca responsável por fazer a entrada de dados via teclado
 import { colors } from "./src/util/Colors" // importação da Classe Colors que permite adicionar cores nos comandos de saída de dados
+import { Conta } from "./src/model/Conta" // importação da Classe Conta, onde estão definidos os atributos e os métodos da conta bancária
 
 export function main() { // essa é a principal 'function' do projeto e o 'export' visa torná-la acessível fora da Classe 'Menu'
 
     let opcao: number // variável 'opcao' fo tipo 'number, que receberá o número da opção do Menu e deverá ser executada
 
+    // objeto da Classe Conta (teste) - linhas 10 a 15
+
+    const conta: Conta = new Conta(1, 123, 1, "Bruna", 10000)
+    conta.visualizar()
+    conta.saque(10500)
+    conta.visualizar()
+    conta.deposito(5000)
+    conta.visualizar()
+
     while (true) { // início do laço de repetição responsável por gerar o Menu e repeti-lo na tela e o 'true' traz o loop infinito, até que a opção 9 seja digitada
         
         console.log(colors.bg.black, colors.fg.yellow, // bg = cor de plano de fundo | fg = cor do texto
-            "***********************************************************")
+           "\n***********************************************************")
         console.log("                                                           ")
         console.log("                BANCO DO BRAZIL COM Z                      ")
         console.log("                                                           ")
