@@ -1,3 +1,5 @@
+import { colors } from "../util/Colors"
+
 /* model é uma das Camadas que serão criadas e é onde ficam as classes que representam os objetos da aplicação,
 definindo seus atributos (características) e métodos (ações) */
 
@@ -73,7 +75,7 @@ mantendo os atributos protegidos através do encapsulamento) */
     public saque(valor: number): boolean { // método público 'saque' recebe um valor e retorna um booleano (true/false)
 
         if (this._saldo < valor) { // verifica se o saldo atual é menor que o valor solicitado para saque
-            console.log("\nSaldo insuficiente.") // e exibe uma mensagem com aviso de saldo insuficiente caso saldo < valor
+            console.log("\n   Saldo insuficiente.") // e exibe uma mensagem com aviso de saldo insuficiente caso saldo < valor
             return false // encerra o método e retorna 'false' = saque não realizado
         }
 
@@ -98,13 +100,16 @@ mantendo os atributos protegidos através do encapsulamento) */
                 break
         }
 
-        console.log("*****************************************************")
-        console.log("Dados da conta:")
-        console.log("*****************************************************")
-        console.log("Número da conta: " + this._numero)
-        console.log("Agência: " + this._agencia)
-        console.log("Tipo de conta: " + tipo) // usa-se 'tipo', variável declarada em 'public visualizar', para 'converter' _tipo (atributo do tipo number) em texto (Conta Corrente ou Conta Poupança)
-        console.log("Titular: " + this._titular)
-        console.log("Saldo: " + this._saldo.toFixed(2))
+            
+        console.log(colors.fg.red, "************************************************************", colors.reset)
+        console.log("   Dados da conta:")
+        console.log(colors.fg.red, "************************************************************", colors.reset)
+
+        console.log("   Número da conta: " + this._numero)
+        console.log("   Agência: " + this._agencia)
+        console.log("   Tipo de conta: " + tipo), // usa-se 'tipo', variável declarada em 'public visualizar', para 'converter' _tipo (atributo do tipo number) em texto (Conta Corrente ou Conta Poupança)
+        console.log("   Titular: " + this._titular)
+        console.log("   Saldo: R$ " + this._saldo.toFixed(2))
+            
     }
 }
