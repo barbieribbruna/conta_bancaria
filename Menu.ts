@@ -1,6 +1,5 @@
 import readlinesync = require("readline-sync") // importação da biblioteca responsável por fazer a entrada de dados via teclado
 import { colors } from "./src/util/Colors" // importação da Classe Colors que permite adicionar cores nos comandos de saída de dados
-import { Conta } from "./src/model/Conta" // importação da Classe Conta, onde estão definidos os atributos e os métodos da conta bancária
 import { ContaCorrente } from "./src/model/ContaCorrente" // importação da Classe ContaCorrente, que herda de 'Conta' e adiciona características específicas como o limite
 import { ContaPoupanca } from "./src/model/ContaPoupanca" // importação da Classe ContaPoupanca, que herda de 'Conta' e adiciona características específicas como a data de aniversário
 
@@ -12,26 +11,20 @@ export function main() { // essa é a principal 'function' do projeto e o 'expor
         - é criar um objeto a partir de uma Classe, ou seja, transformar o molde da Classe em algo real e utilizável no programa
         - com dados específicos e acesso aos métodos definidos na classe */
     
-        // teste (linhas 15 a 37)
-    const conta: Conta = new Conta(1, 123, 1, "Bruna", 10000)
-    conta.visualizar()
-    conta.saque(10500)
-    conta.visualizar()
-    conta.deposito(5000)
-    conta.visualizar()
-    
+    // objeto da Classe ContaCorrente (teste)    
     const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Agatha", 15000, 1000)
     contacorrente.visualizar()
-    contacorrente.saque(2000)
+    contacorrente.sacar(2000)
     contacorrente.visualizar()
-    contacorrente.deposito(1000)
+    contacorrente.depositar(1000)
     contacorrente.visualizar()
-    
+
+    // objeto da Classe ContaPoupanca (teste)    
     const contapoupanca: ContaPoupanca = new ContaPoupanca(3, 123, 2, "Matheus", 1000, 10)
     contapoupanca.visualizar()
-    contapoupanca.saque(200)
+    contapoupanca.sacar(200)
     contapoupanca.visualizar()
-    contapoupanca.deposito(1000)
+    contapoupanca.depositar(1000)
     contapoupanca.visualizar()
     
     while (true) { // início do laço de repetição responsável por gerar o Menu e repeti-lo na tela e o 'true' traz o loop infinito, até que a opção 9 seja digitada

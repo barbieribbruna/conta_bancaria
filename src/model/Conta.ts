@@ -1,15 +1,10 @@
 import { colors } from "../util/Colors"
 
-/* model é uma das Camadas que serão criadas e é onde ficam as classes que representam os objetos da aplicação,
-definindo seus atributos (características) e métodos (ações) */
 
-// implementar e analisar o código da Classe Conta, começando pelos atributos
 
-// criação de variáveis que representam os 'atributos' da Classe Conta
-/* possuem o modificador de acesso 'private', os quais são acessíveis apenas dentro da Classe Conta, ou seja,
-protege os dados (encapsulamento) e permite que sejam acessados/alterados por meio dos métodos GET/SET */
-
-export class Conta { // a classe serve como modelo para criar objetos
+// 'export abstract class Conta' é uma Conta Abstrata, ou seja, serve apenas como modelo para outras classes herdarem
+// não é possível criar/instanciar objetos diretamente dessa Classe Abstrata, apenas as suas Classes Filhas (como ContaCorrente e ContaPoupanca)
+export abstract class Conta { 
     private _numero: number
     private _agencia: number
     private _tipo: number
@@ -72,10 +67,10 @@ mantendo os atributos protegidos através do encapsulamento) */
 
 // criação de métodos específicos
 
-    public saque(valor: number): boolean { // método público 'saque' recebe um valor e retorna um booleano (true/false)
+    public sacar(valor: number): boolean { // método público 'saque' recebe um valor e retorna um booleano (true/false)
 
         if (this._saldo < valor) { // verifica se o saldo atual é menor que o valor solicitado para saque
-            console.log("\n   Saldo insuficiente.") // e exibe uma mensagem com aviso de saldo insuficiente caso saldo < valor
+            console.log("\nSaldo insuficiente.") // e exibe uma mensagem com aviso de saldo insuficiente caso saldo < valor
             return false // encerra o método e retorna 'false' = saque não realizado
         }
 
@@ -83,7 +78,7 @@ mantendo os atributos protegidos através do encapsulamento) */
         return true // encerra o método e retorna 'true' = saque realizado
     }
 
-    public deposito(valor: number): void { // método público 'depósito' recebe um valor numérico e não retorna nada (void)
+    public depositar(valor: number): void { // método público 'depósito' recebe um valor numérico e não retorna nada (void)
         this._saldo = this._saldo + valor // soma o valor depositado ao saldo atual da conta
     }
 
@@ -101,15 +96,14 @@ mantendo os atributos protegidos através do encapsulamento) */
         }
 
             
-        console.log(colors.fg.red, "************************************************************", colors.reset)
-        console.log("   Dados da conta:")
-        console.log(colors.fg.red, "************************************************************", colors.reset)
-
-        console.log("   Número da conta: " + this._numero)
-        console.log("   Agência: " + this._agencia)
-        console.log("   Tipo de conta: " + tipo), // usa-se 'tipo', variável declarada em 'public visualizar', para 'converter' _tipo (atributo do tipo number) em texto (Conta Corrente ou Conta Poupança)
-        console.log("   Titular: " + this._titular)
-        console.log("   Saldo: R$ " + this._saldo.toFixed(2))
-            
+        console.log("\n\n" + colors.fg.red + "************************************************************" + colors.reset)
+        console.log("Dados da conta:")
+        console.log(colors.fg.red + "************************************************************" + colors.reset)
+        console.log("")
+        console.log("Número da conta: " + this._numero)
+        console.log("Agência: " + this._agencia)
+        console.log("Tipo de conta: " + tipo), // usa-se 'tipo', variável declarada em 'public visualizar', para 'converter' _tipo (atributo do tipo number) em texto (Conta Corrente ou Conta Poupança)
+        console.log("Titular: " + this._titular)
+        console.log("Saldo: R$ " + this._saldo.toFixed(2))            
     }
 }
