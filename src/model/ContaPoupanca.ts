@@ -26,7 +26,7 @@ export class ContaPoupanca extends Conta { // declara a Classe ContaCorrente, qu
 
     public visualizar(): void { // define o método público 'visualizar', que não retorna valor (void) e exibe no console as informações da conta corrente
         super.visualizar() // chama o método 'visualizar' da Classe Mãe (Conta), que mostra as informações básicas da conta
-        console.log(`Data do aniversário: ${this.aniversario}`) // acessa o get e exibe o aniversário, mantendo o encapsulamento
+        console.log(`Data do aniversário da conta poupança: ${this.aniversario}`) // acessa o get e exibe o aniversário, mantendo o encapsulamento
     }
 
 }

@@ -37,7 +37,7 @@ export class ContaCorrente extends Conta { // declara a Classe ContaCorrente, qu
 
     public visualizar(): void { // define o método público 'visualizar', que não retorna valor (void) e exibe no console as informações da conta corrente
         super.visualizar() // chama o método 'visualizar' da Classe Mãe (Conta), que mostra as informações básicas da conta
-        console.log(`Limite: R$ ${this.limite.toFixed(2)}`) // exibe o limite da conta corrente
+        console.log(`Limite de crédito na conta: R$ ${this.limite.toFixed(2)}`) // exibe o limite da conta corrente
     }
 
 }

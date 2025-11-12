@@ -96,7 +96,7 @@ mantendo os atributos protegidos através do encapsulamento) */
         }
 
             
-        console.log("\n\n" + colors.fg.red + "************************************************************" + colors.reset)
+        console.log("\n" + colors.fg.red + "************************************************************" + colors.reset)
         console.log("Dados da conta:")
         console.log(colors.fg.red + "************************************************************" + colors.reset)
         console.log("")
