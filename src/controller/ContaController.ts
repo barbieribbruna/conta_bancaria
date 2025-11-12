@@ -68,12 +68,12 @@ export class ContaController implements ContaRepository {
 
     // MÉTODOS BANCÁRIOS
 
-    public sacar(numero: number, valor: number): void {
-        let conta = this.buscarNoArray(numero)
+    public sacar(numero: number, valor: number): void { // método público 'sacar' que recebe o número da conta e o valor a ser sacado, sem qualquer retorno
+        let conta = this.buscarNoArray(numero) // declara uma variável 'conta' e busca a conta com o número informado no array de contas
 
-        if (conta != null) {
+        if (conta != null) { // verifica se a conta foi encontrada, ou seja, não é nula
 
-            if (conta.sacar(valor) == true)
+            if (conta.sacar(valor) == true) // tenta realizar o saque chamando o método 'sacar' da conta e, se bem sucedido, retorna 'true'
                 console.log(colors.fg.green, "\nO saque na conta número " + numero + " foi efetuado com sucesso.", colors.reset)
 
         } else
@@ -81,30 +81,33 @@ export class ContaController implements ContaRepository {
 
     }
 
-    public depositar(numero: number, valor: number): void {
-        let conta = this.buscarNoArray(numero)
+    public depositar(numero: number, valor: number): void { // método responsável por realizar depósito em uma conta específica
+        let conta = this.buscarNoArray(numero) // busca a conta correspondente ao número informado no array 'listaContas'
 
-        if (conta != null) {
-            conta.depositar(valor)
+        if (conta != null) { // se a conta foi encontrada
+            conta.depositar(valor) // chama o método 'depositar()' da Classe Conta, somando o valor ao saldo
             console.log(colors.fg.green, "\nO depósito na conta número " + numero + " foi efetuado com sucesso.", colors.reset)
 
         } else
             console.log(colors.fg.red, "\nA conta número " + numero + " não foi encontrada.", colors.reset)
     }
 
-    public transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
-        let contaOrigem = this.buscarNoArray(numeroOrigem)
-        let contaDestino = this.buscarNoArray(numeroDestino)
+    public transferir(numeroOrigem: number, numeroDestino: number, valor: number): void { // método responsável por realizar transferência de valores entre duas contas
 
-        if (contaOrigem != null && contaDestino != null) {
-            if (contaOrigem.sacar(valor) == true) {
-                contaDestino.depositar(valor)
+        let contaOrigem = this.buscarNoArray(numeroOrigem) // busca a conta de origem no array de contas, com base no número informado
+        let contaDestino = this.buscarNoArray(numeroDestino) // busca a conta de destino no array de contas, com base no número informado
+
+        if (contaOrigem != null && contaDestino != null) { // verifica se ambas as contas foram encontradas
+            
+            if (contaOrigem.sacar(valor) == true) { // tenta realizar o saque na conta de origem e, se efetivado, retorna 'true'
+                contaDestino.depositar(valor) // se o saque for bem sucessido, deposita o valor na conta de destino
+                
                 console.log(colors.fg.green, "\nA transferência da conta número " + numeroOrigem +
                     " para a conta número " + numeroDestino + " foi efetuada com sucesso.",
-                    colors.reset)
+                    colors.reset) 
             }
 
-        } else
+        } else // caso ambas as contas não tenham sido encontradas
             console.log(colors.fg.red, "\nA conta de origem número " + numeroOrigem +
                 " e/ou a conta de destino número " + numeroDestino + " não foi(ram) encontrada(s).",
                 colors.reset)

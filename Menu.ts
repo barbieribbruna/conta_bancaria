@@ -39,9 +39,9 @@ export function main() { // essa é a principal 'function' do projeto e o 'expor
     // variáveis auxiliares | variáveis que receberão seu respectivo valor do Menu e serão executadas
     let opcao, numero, agencia, tipo, saldo, limite, aniversario, valor, numeroDestino: number
     let titular: string
-    const tiposContas = ['Conta Corrente', 'Conta Poupanca']
+    const tiposContas = ['Conta Corrente', 'Conta Poupanca'] // cria um array constante com os tipos de contas disponíveis no sistema
 
-   console.log("\nCriar contas\n")
+    console.log("\nCriar contas\n")
 
     let cc1: ContaCorrente = new ContaCorrente(contas.gerarNumero(), 123, 1, "João da Silva", 1000, 100.0)
     contas.cadastrar(cc1)
@@ -202,12 +202,12 @@ export function main() { // essa é a principal 'function' do projeto e o 'expor
                 console.log(colors.fg.whitestrong, "\n\nSaque\n\n", colors.reset)
 
                 console.log("Digite o número da conta: ")
-                numero = readlinesync.questionInt("");
+                numero = readlinesync.questionInt("") // lê o número digitado pelo usuário e armazena na variável 'numero'
 
                 console.log("\nDigite o valor do saque (R$): ")
-                valor = readlinesync.questionFloat("")
+                valor = readlinesync.questionFloat("") // lê o valor digitado (como número decimal) e armazena na variável 'valor'
 
-                contas.sacar(numero, valor)
+                contas.sacar(numero, valor) // chama o método 'sacar' do objeto 'contas', passando o número da conta e o valor do saque
 
                 keyPress()
                 break
